@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Waste Food Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            color: #28a745;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+            padding: 10px;
+            width: 100%;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e9f8ee;
+            border-radius: 10px;
+            border: 1px solid #b6e2b1;
+            text-align: left;
+        }
+
+        .result h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🌱 Waste Food Analyzer</h2>
+
+    <form method="post" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <!-- Show result dynamically -->
+    <div class="result" th:if="${result}">
+        <h3>Gemini Suggestion:</h3>
+        <p th:text="${result}"></p>
+    </div>
+</div>
+
+<!-- Optional JS for dynamic features -->
+<script>
+    // Example: automatically focus file input
+    document.addEventListener('DOMContentLoaded', () => {
+        const fileInput = document.querySelector('input[type="file"]');
+        fileInput.focus();
+    });
+</script>
+</body>
+</html>
+
